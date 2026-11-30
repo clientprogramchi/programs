@@ -115,7 +115,12 @@ body { font-family: var(--font); background: var(--off-white); color: var(--text
 .sessions-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .sessions-count { font-size: 13px; color: var(--text-secondary); }
 .session-card { background: white; border: 1px solid var(--warm-border); border-radius: var(--radius-lg); margin-bottom: 12px; overflow: hidden; }
-.session-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--warm-border); background: var(--off-white); }
+.session-card.collapsed .session-body,
+.session-card.collapsed .session-foot { display: none; }
+.session-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--warm-border); background: var(--off-white); cursor: pointer; user-select: none; }
+.session-head:active { background: var(--warm-mid); }
+.session-collapse-icon { font-size: 11px; color: var(--text-tertiary); flex-shrink: 0; transition: transform 0.15s; }
+.session-card.collapsed .session-collapse-icon { transform: rotate(-90deg); }
 .session-name-input { font-size: 14px; font-weight: 600; border: none; background: transparent; outline: none; flex: 1; font-family: var(--font); color: var(--text-primary); min-width: 80px; }
 .session-type-select { font-size: 11px; font-weight: 600; border: 1px solid var(--warm-border); border-radius: 20px; background: white; color: var(--text-secondary); padding: 3px 8px; cursor: pointer; font-family: var(--font); }
 .session-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
@@ -134,9 +139,13 @@ body { font-family: var(--font); background: var(--off-white); color: var(--text
 .block { border: 1px solid var(--warm-border); border-radius: var(--radius-md); overflow: hidden; }
 .block-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--off-white); border-bottom: 1px solid var(--warm-border); }
 .block-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); flex-shrink: 0; }
-.block-select { font-size: 13px; font-weight: 600; border: none; background: transparent; color: var(--text-primary); outline: none; font-family: var(--font); cursor: pointer; flex: 1; }
+.block-select { font-size: 13px; font-weight: 600; border: none; background: transparent; color: var(--text-primary); outline: none; font-family: var(--font); cursor: pointer; flex: 0 0 auto; }
+.block-name-input { font-size: 13px; font-weight: 600; border: none; background: transparent; color: var(--text-primary); outline: none; font-family: var(--font); flex: 1; min-width: 80px; display: none; }
+.block-name-input:focus { background: var(--off-white); border-radius: 4px; padding: 1px 4px; }
+.block-custom-toggle { font-size: 11px; color: var(--text-tertiary); background: none; border: none; cursor: pointer; font-family: var(--font); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+.block-custom-toggle:hover { color: var(--accent); background: var(--accent-light); }
 .block-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.block-table { width: 100%; border-collapse: collapse; min-width: 440px; }
+.block-table { width: 100%; border-collapse: collapse; min-width: 580px; }
 .block-table th { font-size: 10px; font-weight: 700; color: var(--text-tertiary); text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--warm-border); text-transform: uppercase; letter-spacing: 0.05em; }
 .block-table td { padding: 6px 10px; border-bottom: 1px solid var(--warm-border); vertical-align: middle; }
 .block-table tr:last-child td { border-bottom: none; }
@@ -242,12 +251,7 @@ body { font-family: var(--font); background: var(--off-white); color: var(--text
 <div id="trainer-app">
   <div class="topbar">
     <div class="topbar-brand">Programs</div>
-    <div class="topbar-actions">
-      <button class="btn btn-ghost btn-sm" onclick="exportData()" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">Export</button>
-      <label class="btn btn-ghost btn-sm" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);cursor:pointer;">
-        Import <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
-      </label>
-    </div>
+    <div class="topbar-actions"></div>
   </div>
 
   <!-- DASHBOARD -->
@@ -498,7 +502,7 @@ function importData(e) {
 }
 
 // ─── FACTORIES ────────────────────────────────────────────────────────────────
-const makeEx = () => ({id:uid(),name:'',sets:'3',reps:'10',rest:'60s',note:''});
+const makeEx = () => ({id:uid(),name:'',sets:'3',reps:'10',tempo:'',rest:'60s',weight:'',note:''});
 const makeBlock = (name='A-Series') => ({id:uid(),name,exercises:[makeEx()]});
 const makeSession = n => ({id:uid(),name:'Session '+n,type:'Strength',blocks:[makeBlock('Warm-up'),makeBlock('A-Series')]});
 const makeWeekData = () => ({note:'',sessions:[]});
@@ -617,10 +621,11 @@ function buildSessionEl(s,si){
   const card=document.createElement('div'); card.className='session-card';
   const typeOpts=SESSION_TYPES.map(t=>`<option${s.type===t?' selected':''}>${esc(t)}</option>`).join('');
   card.innerHTML=`
-    <div class="session-head">
-      <input class="session-name-input" value="${esc(s.name)}" placeholder="Session name" oninput="updateSession(${si},'name',this.value)" />
-      <select class="session-type-select" onchange="updateSession(${si},'type',this.value)">${typeOpts}</select>
-      <button class="btn-icon danger" onclick="removeSession(${si})" title="Remove">✕</button>
+    <div class="session-head" onclick="toggleSessionCollapse(this.closest('.session-card'))">
+      <span class="session-collapse-icon">▾</span>
+      <input class="session-name-input" value="${esc(s.name)}" placeholder="Session name" onclick="event.stopPropagation()" oninput="updateSession(${si},'name',this.value)" />
+      <select class="session-type-select" onclick="event.stopPropagation()" onchange="updateSession(${si},'type',this.value)">${typeOpts}</select>
+      <button class="btn-icon danger" onclick="event.stopPropagation();removeSession(${si})" title="Remove">✕</button>
     </div>
     <div class="session-body" id="blocks-${si}"></div>
     <div class="session-foot">
@@ -634,11 +639,14 @@ function buildSessionEl(s,si){
 
 function buildBlockEl(b,si,bi){
   const div=document.createElement('div'); div.className='block';
+  const isCustom=!BLOCK_OPTIONS.includes(b.name);
   const opts=BLOCK_OPTIONS.map(o=>`<option${b.name===o?' selected':''}>${o}</option>`).join('');
   div.innerHTML=`
     <div class="block-head">
       <span class="block-label">Block</span>
-      <select class="block-select" onchange="updateBlock(${si},${bi},'name',this.value)">${opts}</select>
+      <select class="block-select" style="${isCustom?'display:none':''}" onchange="updateBlock(${si},${bi},'name',this.value);syncBlockName(this,${si},${bi})">${opts}</select>
+      <input class="block-name-input" style="${isCustom?'display:block':''}" value="${isCustom?esc(b.name):''}" placeholder="Block name…" oninput="updateBlock(${si},${bi},'name',this.value)" />
+      <button class="block-custom-toggle" onclick="toggleBlockCustom(this,${si},${bi})" title="Custom name">${isCustom?'↩ preset':'✎ custom'}</button>
       <button class="btn-icon danger" onclick="removeBlock(${si},${bi})" style="font-size:12px;">✕</button>
     </div>
     <div class="block-table-wrap">
@@ -647,7 +655,9 @@ function buildBlockEl(b,si,bi){
           <th style="min-width:160px;">Exercise</th>
           <th style="width:50px;">Sets</th>
           <th style="width:50px;">Reps</th>
+          <th style="width:55px;">Tempo</th>
           <th style="width:55px;">Rest</th>
+          <th style="width:70px;">Weight</th>
           <th style="min-width:110px;">Notes / Cues</th>
           <th style="width:28px;"></th>
         </tr></thead>
@@ -668,8 +678,10 @@ function buildExRow(ex,si,bi,ei){
     <td><input class="cell-input" value="${esc(ex.name)}" placeholder="e.g. Back squat" oninput="updateEx(${si},${bi},${ei},'name',this.value)" /></td>
     <td><input class="cell-input" value="${esc(ex.sets)}" placeholder="3" oninput="updateEx(${si},${bi},${ei},'sets',this.value)" /></td>
     <td><input class="cell-input" value="${esc(ex.reps)}" placeholder="10" oninput="updateEx(${si},${bi},${ei},'reps',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.tempo||'')}" placeholder="e.g. 3-1-1" oninput="updateEx(${si},${bi},${ei},'tempo',this.value)" /></td>
     <td><input class="cell-input" value="${esc(ex.rest)}" placeholder="60s" oninput="updateEx(${si},${bi},${ei},'rest',this.value)" /></td>
-    <td><input class="cell-input" value="${esc(ex.note)}" placeholder="Cues, tempo…" oninput="updateEx(${si},${bi},${ei},'note',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.weight||'')}" placeholder="lbs/kg" oninput="updateEx(${si},${bi},${ei},'weight',this.value)" style="font-weight:600;color:var(--accent);" /></td>
+    <td><input class="cell-input" value="${esc(ex.note)}" placeholder="Cues…" oninput="updateEx(${si},${bi},${ei},'note',this.value)" /></td>
     <td><button class="btn-icon danger" onclick="removeEx(${si},${bi},${ei})" style="font-size:11px;">✕</button></td>`;
   return tr;
 }
@@ -861,6 +873,36 @@ function deleteLogEntry(id){
   const c=getClient();
   c.log=(c.log||[]).filter(e=>e.id!==id);
   save();renderProgressLog();toast('Entry deleted');
+}
+
+// ─── SESSION COLLAPSE ─────────────────────────────────────────────────────────
+function toggleSessionCollapse(card){
+  card.classList.toggle('collapsed');
+}
+
+// ─── BLOCK CUSTOM NAME ────────────────────────────────────────────────────────
+function toggleBlockCustom(btn,si,bi){
+  const head=btn.closest('.block-head');
+  const sel=head.querySelector('.block-select');
+  const inp=head.querySelector('.block-name-input');
+  const isCustom=inp.style.display!=='none'&&inp.style.display!=='';
+  if(isCustom){
+    // switch back to preset
+    sel.style.display='';
+    inp.style.display='none';
+    btn.textContent='✎ custom';
+    updateBlock(si,bi,'name',sel.value);
+  } else {
+    // switch to custom
+    sel.style.display='none';
+    inp.style.display='block';
+    btn.textContent='↩ preset';
+    inp.value=getWeek().sessions[si].blocks[bi].name;
+    inp.focus();
+  }
+}
+function syncBlockName(sel,si,bi){
+  updateBlock(si,bi,'name',sel.value);
 }
 
 // ─── SHARE ────────────────────────────────────────────────────────────────────
