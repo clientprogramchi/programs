@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Programs</title>
+<style>
+:root {
+  --black: #0F0F0F;
+  --off-white: #F5F3EF;
+  --warm-mid: #E8E4DC;
+  --warm-border: #D4CFC6;
+  --accent: #C17F3E;
+  --accent-light: #F0E4D0;
+  --accent-dark: #9A6330;
+  --text-primary: #0F0F0F;
+  --text-secondary: #6B6560;
+  --text-tertiary: #A09890;
+  --danger: #B94040;
+  --danger-light: #F5E8E8;
+  --success: #3A7A5A;
+  --success-light: #E6F2EC;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--off-white); color: var(--text-primary); min-height: 100vh; font-size: 14px; -webkit-tap-highlight-color: transparent; }
+
+/* ── TOPBAR ── */
+.topbar { background: var(--black); color: white; padding: 0 20px; height: 52px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.topbar-brand { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ── NAV TABS ── */
+.nav-tabs { display: flex; border-bottom: 1px solid var(--warm-border); background: white; padding: 0 20px; gap: 0; position: sticky; top: 52px; z-index: 90; }
+.nav-tab { padding: 12px 16px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; font-family: var(--font); transition: all 0.15s; }
+.nav-tab.active { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+.nav-tab:hover:not(.active) { color: var(--text-primary); }
+
+/* ── MAIN ── */
+.main { padding: 24px 20px; max-width: 960px; margin: 0 auto; width: 100%; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 13px; font-weight: 500; cursor: pointer; font-family: var(--font); transition: all 0.15s; white-space: nowrap; }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--warm-border); }
+.btn-ghost:hover { background: var(--warm-mid); color: var(--text-primary); }
+.btn-dark { background: var(--black); color: white; border-color: var(--black); }
+.btn-dark:hover { background: #2a2a2a; }
+.btn-danger-ghost { background: transparent; color: var(--danger); border-color: var(--warm-border); }
+.btn-danger-ghost:hover { background: var(--danger-light); border-color: var(--danger); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-xs { padding: 3px 8px; font-size: 11px; }
+.btn-icon { padding: 6px; border-radius: var(--radius-sm); background: transparent; border: none; cursor: pointer; color: var(--text-tertiary); transition: all 0.15s; display: inline-flex; align-items: center; font-size: 14px; }
+.btn-icon:hover { color: var(--text-primary); background: var(--warm-mid); }
+.btn-icon.danger:hover { color: var(--danger); background: var(--danger-light); }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── DASHBOARD ── */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+.page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.page-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+.client-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.client-card { background: white; border: 1px solid var(--warm-border); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: all 0.15s; position: relative; }
+.client-card:hover { border-color: var(--accent); box-shadow: 0 2px 16px rgba(193,127,62,0.12); transform: translateY(-1px); }
+.client-card-name { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+.client-card-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; min-height: 16px; }
+.client-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.cycle-pip-row { display: flex; gap: 3px; flex-wrap: wrap; max-width: 160px; }
+.cycle-pip { width: 14px; height: 6px; border-radius: 3px; background: var(--warm-mid); }
+.cycle-pip.filled { background: var(--accent); }
+.client-card-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; background: var(--accent-light); color: var(--accent); }
+.client-card-delete { position: absolute; top: 10px; right: 10px; opacity: 0; transition: opacity 0.15s; background: var(--danger-light); border: none; border-radius: var(--radius-sm); color: var(--danger); font-size: 12px; font-weight: 600; padding: 4px 8px; cursor: pointer; font-family: var(--font); }
+.client-card:hover .client-card-delete { opacity: 1; }
+@media (hover: none) { .client-card-delete { opacity: 1; } }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+.empty-icon { font-size: 36px; margin-bottom: 12px; }
+.empty-state h3 { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+.empty-state p { font-size: 13px; margin-bottom: 20px; line-height: 1.5; }
+
+/* ── MODAL ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: white; border-radius: var(--radius-lg); padding: 24px; width: 100%; max-width: 440px; box-shadow: 0 24px 64px rgba(0,0,0,0.18); transform: translateY(10px); transition: transform 0.2s; }
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 18px; }
+.form-group { margin-bottom: 14px; }
+.form-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; display: block; }
+.form-input { width: 100%; padding: 9px 12px; border: 1px solid var(--warm-border); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font); background: var(--off-white); color: var(--text-primary); outline: none; transition: border-color 0.15s; }
+.form-input:focus { border-color: var(--accent); background: white; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+/* ── CYCLE SELECTOR BAR ── */
+.cycle-bar { background: white; border-bottom: 1px solid var(--warm-border); padding: 10px 20px; display: flex; align-items: center; gap: 8px; overflow-x: auto; position: sticky; top: 100px; z-index: 80; -webkit-overflow-scrolling: touch; }
+.cycle-btn { flex-shrink: 0; padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 20px; border: 1.5px solid var(--warm-border); background: transparent; color: var(--text-secondary); cursor: pointer; font-family: var(--font); transition: all 0.15s; white-space: nowrap; }
+.cycle-btn.active { background: var(--black); color: white; border-color: var(--black); }
+.cycle-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+.cycle-add-btn { flex-shrink: 0; padding: 6px 10px; font-size: 18px; line-height: 1; border-radius: 20px; border: 1.5px dashed var(--warm-border); background: transparent; color: var(--text-tertiary); cursor: pointer; font-family: var(--font); transition: all 0.15s; }
+.cycle-add-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cycle-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); flex-shrink: 0; margin-right: 4px; }
+
+/* ── PROGRAM VIEW ── */
+.prog-topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.back-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-secondary); cursor: pointer; background: none; border: none; font-family: var(--font); padding: 0; flex-shrink: 0; }
+.back-btn:hover { color: var(--text-primary); }
+.prog-name-input { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; border: none; background: transparent; outline: none; font-family: var(--font); color: var(--text-primary); flex: 1; min-width: 120px; }
+
+/* cycle intent note */
+.cycle-intent-box { background: var(--warm-mid); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; }
+.cycle-intent-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 4px; white-space: nowrap; padding-top: 2px; }
+.cycle-intent-input { flex: 1; font-size: 13px; border: none; background: transparent; outline: none; font-family: var(--font); color: var(--text-primary); resize: none; line-height: 1.5; }
+
+.week-tabs { display: flex; gap: 4px; margin-bottom: 16px; background: var(--warm-mid); border-radius: var(--radius-md); padding: 4px; overflow-x: auto; flex-shrink: 0; }
+.week-tab { flex: 1; min-width: 68px; padding: 7px 10px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--text-secondary); border-radius: var(--radius-sm); transition: all 0.15s; font-family: var(--font); text-align: center; }
+.week-tab.active { background: white; color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.week-tab-add { flex: 0 0 auto; min-width: 36px; padding: 7px 8px; font-size: 16px; cursor: pointer; border: none; background: transparent; color: var(--text-tertiary); border-radius: var(--radius-sm); transition: all 0.15s; font-family: var(--font); }
+.week-tab-add:hover { color: var(--accent); background: white; }
+
+/* sub tabs inside program */
+.prog-sub-tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+.prog-sub-tab { padding: 7px 14px; font-size: 13px; font-weight: 500; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid var(--warm-border); background: transparent; color: var(--text-secondary); font-family: var(--font); transition: all 0.15s; }
+.prog-sub-tab.active { background: var(--black); color: white; border-color: var(--black); }
+
+/* sessions */
+.sessions-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sessions-count { font-size: 13px; color: var(--text-secondary); }
+.session-card { background: white; border: 1px solid var(--warm-border); border-radius: var(--radius-lg); margin-bottom: 12px; overflow: hidden; }
+.session-card.collapsed .session-body,
+.session-card.collapsed .session-foot { display: none; }
+.session-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--warm-border); background: var(--off-white); cursor: pointer; user-select: none; }
+.session-head:active { background: var(--warm-mid); }
+.session-collapse-icon { font-size: 11px; color: var(--text-tertiary); flex-shrink: 0; transition: transform 0.15s; }
+.session-card.collapsed .session-collapse-icon { transform: rotate(-90deg); }
+.session-name-input { font-size: 14px; font-weight: 600; border: none; background: transparent; outline: none; flex: 1; font-family: var(--font); color: var(--text-primary); min-width: 80px; }
+.session-type-select { font-size: 11px; font-weight: 600; border: 1px solid var(--warm-border); border-radius: 20px; background: white; color: var(--text-secondary); padding: 3px 8px; cursor: pointer; font-family: var(--font); }
+.session-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.session-foot { padding: 10px 16px; border-top: 1px solid var(--warm-border); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* week note */
+.week-note-box { background: var(--accent-light); border: 1px solid #DFB882; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; }
+.week-note-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-dark); margin-bottom: 5px; }
+.week-note-input { width: 100%; font-size: 13px; border: none; background: transparent; outline: none; font-family: var(--font); color: var(--text-primary); resize: none; line-height: 1.5; }
+
+/* copy week */
+.copy-bar { display: flex; align-items: center; justify-content: space-between; background: var(--warm-mid); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+.copy-bar-text { font-size: 12px; color: var(--text-secondary); }
+
+/* blocks */
+.block { border: 1px solid var(--warm-border); border-radius: var(--radius-md); overflow: hidden; }
+.block-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--off-white); border-bottom: 1px solid var(--warm-border); }
+.block-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); flex-shrink: 0; }
+.block-select { font-size: 13px; font-weight: 600; border: none; background: transparent; color: var(--text-primary); outline: none; font-family: var(--font); cursor: pointer; flex: 0 0 auto; }
+.block-name-input { font-size: 13px; font-weight: 600; border: none; background: transparent; color: var(--text-primary); outline: none; font-family: var(--font); flex: 1; min-width: 80px; display: none; }
+.block-name-input:focus { background: var(--off-white); border-radius: 4px; padding: 1px 4px; }
+.block-custom-toggle { font-size: 11px; color: var(--text-tertiary); background: none; border: none; cursor: pointer; font-family: var(--font); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+.block-custom-toggle:hover { color: var(--accent); background: var(--accent-light); }
+.block-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.block-table { width: 100%; border-collapse: collapse; min-width: 580px; }
+.block-table th { font-size: 10px; font-weight: 700; color: var(--text-tertiary); text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--warm-border); text-transform: uppercase; letter-spacing: 0.05em; }
+.block-table td { padding: 6px 10px; border-bottom: 1px solid var(--warm-border); vertical-align: middle; }
+.block-table tr:last-child td { border-bottom: none; }
+.cell-input { font-size: 13px; color: var(--text-primary); border: none; background: transparent; outline: none; width: 100%; font-family: var(--font); }
+.cell-input::placeholder { color: var(--text-tertiary); }
+.block-foot { padding: 7px 12px; }
+.add-ex-btn { font-size: 12px; color: var(--text-secondary); background: none; border: none; cursor: pointer; font-family: var(--font); display: inline-flex; align-items: center; gap: 4px; padding: 0; }
+.add-ex-btn:hover { color: var(--accent); }
+
+/* ── PROGRESS LOG ── */
+.log-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+.log-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.log-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.log-filter-select { font-size: 12px; border: 1px solid var(--warm-border); border-radius: var(--radius-sm); background: white; color: var(--text-primary); padding: 5px 8px; font-family: var(--font); outline: none; }
+.log-entries { display: flex; flex-direction: column; gap: 10px; }
+.log-entry { background: white; border: 1px solid var(--warm-border); border-radius: var(--radius-lg); overflow: hidden; }
+.log-entry-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--warm-border); background: var(--off-white); flex-wrap: wrap; }
+.log-entry-date { font-size: 13px; font-weight: 700; flex: 1; letter-spacing: -0.01em; }
+.log-entry-session { font-size: 12px; color: var(--text-secondary); }
+.log-entry-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+.tag-completed { background: var(--success-light); color: var(--success); }
+.tag-partial { background: var(--accent-light); color: var(--accent); }
+.log-entry-body { padding: 14px 16px; }
+.log-lift-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.log-lift-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.log-lift-name { font-size: 13px; font-weight: 500; flex: 1; min-width: 120px; }
+.log-lift-inputs { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.log-lift-field { display: flex; flex-direction: column; gap: 2px; }
+.log-lift-field label { font-size: 10px; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+.log-lift-input { width: 64px; padding: 5px 8px; border: 1px solid var(--warm-border); border-radius: var(--radius-sm); font-size: 13px; font-family: var(--font); background: var(--off-white); color: var(--text-primary); outline: none; text-align: center; }
+.log-lift-input:focus { border-color: var(--accent); background: white; }
+.log-feel-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--warm-border); flex-wrap: wrap; }
+.log-feel-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+.feel-btns { display: flex; gap: 6px; }
+.feel-btn { padding: 5px 10px; font-size: 12px; border-radius: 20px; border: 1px solid var(--warm-border); background: transparent; cursor: pointer; font-family: var(--font); transition: all 0.15s; }
+.feel-btn.selected { background: var(--accent); color: white; border-color: var(--accent); }
+.log-notes-input { width: 100%; padding: 7px 10px; border: 1px solid var(--warm-border); border-radius: var(--radius-sm); font-size: 13px; font-family: var(--font); background: var(--off-white); color: var(--text-primary); outline: none; resize: none; margin-top: 10px; line-height: 1.5; }
+.log-notes-input:focus { border-color: var(--accent); background: white; }
+.log-entry-actions { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--warm-border); }
+.log-cycle-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; background: var(--warm-mid); color: var(--text-secondary); }
+
+/* PR badge */
+.pr-badge { font-size: 10px; font-weight: 700; color: var(--accent); background: var(--accent-light); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+
+/* add log entry */
+.add-log-card { background: white; border: 1px dashed var(--warm-border); border-radius: var(--radius-lg); padding: 20px; text-align: center; }
+.add-log-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+
+/* ── SHARE MODAL ── */
+.share-link-box { background: var(--off-white); border: 1px solid var(--warm-border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--text-secondary); word-break: break-all; margin-bottom: 12px; font-family: monospace; line-height: 1.5; max-height: 80px; overflow-y: auto; }
+.share-notice { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ── CLIENT VIEW ── */
+.cv-wrap { background: var(--off-white); min-height: 100vh; }
+.cv-header { background: var(--black); color: white; padding: 20px 20px 24px; }
+.cv-brand { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+.cv-name { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 3px; }
+.cv-meta { font-size: 13px; color: rgba(255,255,255,0.5); }
+.cv-body { max-width: 680px; margin: 0 auto; padding: 20px; }
+.cv-week-tabs { display: flex; gap: 4px; margin-bottom: 16px; background: var(--warm-mid); border-radius: var(--radius-md); padding: 4px; overflow-x: auto; }
+.cv-week-tab { flex: 1; min-width: 68px; padding: 7px 10px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--text-secondary); border-radius: var(--radius-sm); font-family: var(--font); text-align: center; transition: all 0.15s; }
+.cv-week-tab.active { background: white; color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.cv-week-note { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+.cv-session { background: white; border: 1px solid var(--warm-border); border-radius: var(--radius-lg); margin-bottom: 12px; overflow: hidden; }
+.cv-session-head { padding: 13px 16px; border-bottom: 1px solid var(--warm-border); display: flex; align-items: center; gap: 10px; }
+.cv-session-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; flex: 1; }
+.cv-session-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; background: var(--accent-light); color: var(--accent); }
+.cv-block { padding: 12px 16px; border-bottom: 1px solid var(--warm-border); }
+.cv-block:last-child { border-bottom: none; }
+.cv-block-name { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 10px; }
+.cv-ex { margin-bottom: 8px; border: 1px solid var(--warm-border); border-radius: var(--radius-sm); overflow: hidden; }
+.cv-ex:last-child { margin-bottom: 0; }
+.cv-ex-top { display: flex; align-items: stretch; }
+.cv-ex-name { flex: 1; padding: 9px 12px; font-size: 13px; font-weight: 500; background: white; }
+.cv-ex-stats { display: flex; border-left: 1px solid var(--warm-border); }
+.cv-stat { padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--text-primary); border-right: 1px solid var(--warm-border); background: var(--off-white); text-align: center; min-width: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cv-stat:last-child { border-right: none; }
+.cv-stat-label { font-size: 9px; font-weight: 700; display: block; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+.cv-ex-note { padding: 6px 12px; font-size: 12px; color: var(--text-secondary); font-style: italic; border-top: 1px solid var(--warm-border); background: white; }
+.cv-empty { text-align: center; padding: 40px 20px; color: var(--text-secondary); font-size: 13px; }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--black); color: white; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; z-index: 9999; transition: transform 0.25s ease; pointer-events: none; white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .main { padding: 16px 14px; }
+  .topbar { padding: 0 14px; }
+  .client-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .prog-topbar { gap: 6px; }
+  .cv-ex-top { flex-direction: column; }
+  .cv-ex-stats { border-left: none; border-top: 1px solid var(--warm-border); }
+  .cv-stat { border-right: 1px solid var(--warm-border); flex: 1; }
+  .log-lift-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .nav-tab { padding: 10px 12px; font-size: 12px; }
+  .cycle-bar { top: 92px; padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── TRAINER APP ─── -->
+<div id="trainer-app">
+  <div class="topbar">
+    <div class="topbar-brand">Programs</div>
+    <div class="topbar-actions"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="view active main" id="view-dash">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Clients</div>
+        <div class="page-subtitle" id="dash-subtitle"></div>
+      </div>
+      <button class="btn btn-primary" onclick="openNewClientModal()">+ New Client</button>
+    </div>
+    <div class="client-grid" id="client-grid"></div>
+  </div>
+
+  <!-- PROGRAM VIEW -->
+  <div class="view" id="view-prog">
+    <div class="nav-tabs" id="prog-nav-tabs">
+      <button class="nav-tab active" data-tab="program" onclick="switchProgTab('program')">Program</button>
+      <button class="nav-tab" data-tab="progress" onclick="switchProgTab('progress')">Progress Log</button>
+    </div>
+
+    <!-- CYCLE BAR -->
+    <div class="cycle-bar" id="cycle-bar"></div>
+
+    <div class="main">
+      <div class="prog-topbar">
+        <button class="back-btn" onclick="goToDash()">← Clients</button>
+        <input class="prog-name-input" id="prog-name-input" placeholder="Client name" oninput="updateClientName(this.value)" />
+        <button class="btn btn-ghost btn-sm" onclick="openShareModal()">Share ↗</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportClient(currentClientId)">Export</button>
+        <button class="btn btn-danger-ghost btn-sm" onclick="deleteClient()">Delete</button>
+      </div>
+
+      <!-- PROGRAM TAB -->
+      <div id="tab-program">
+        <!-- Cycle intent note -->
+        <div class="cycle-intent-box">
+          <div>
+            <div class="cycle-intent-label">Cycle goal</div>
+          </div>
+          <textarea class="cycle-intent-input" id="cycle-intent-input" rows="1" placeholder="e.g. Base building — higher volume, moderate intensity, establish movement patterns…" oninput="updateCycleIntent(this.value); autoResize(this)"></textarea>
+          <button class="btn-icon danger" onclick="deleteCycle()" title="Delete cycle" style="flex-shrink:0;font-size:12px;">✕</button>
+        </div>
+
+        <div class="week-tabs" id="week-tabs"></div>
+        <div class="week-note-box">
+          <div class="week-note-label">Week note</div>
+          <textarea class="week-note-input" id="week-note-input" rows="1" placeholder="Intent, focus, intensity guidance for this week…" oninput="updateWeekNote(this.value); autoResize(this)"></textarea>
+        </div>
+        <div class="copy-bar">
+          <span class="copy-bar-text">Copy this week's sessions into the next week</span>
+          <button class="btn btn-ghost btn-sm" onclick="copyWeekForward()">Copy to next week →</button>
+        </div>
+        <div class="sessions-bar">
+          <span class="sessions-count" id="sessions-count"></span>
+          <button class="btn btn-primary btn-sm" onclick="addSession()">+ Session</button>
+        </div>
+        <div id="sessions-container"></div>
+      </div>
+
+      <!-- PROGRESS TAB -->
+      <div id="tab-progress" style="display:none;">
+        <div class="log-header">
+          <div class="log-title">Progress Log</div>
+          <div class="log-filters">
+            <select class="log-filter-select" id="log-cycle-filter" onchange="renderProgressLog()">
+              <option value="all">All cycles</option>
+            </select>
+            <select class="log-filter-select" id="log-week-filter" onchange="renderProgressLog()">
+              <option value="all">All weeks</option>
+              <option value="1">Week 1</option>
+              <option value="2">Week 2</option>
+              <option value="3">Week 3</option>
+              <option value="4">Week 4</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="openAddLogModal()">+ Log session</button>
+          </div>
+        </div>
+        <div id="log-entries-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CLIENT VIEW ─── -->
+<div id="client-view" style="display:none;">
+  <div class="cv-wrap">
+    <div class="cv-header">
+      <div class="cv-brand">Programs</div>
+      <div class="cv-name" id="cv-name"></div>
+      <div class="cv-meta" id="cv-meta"></div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-week-tabs" id="cv-week-tabs"></div>
+      <div id="cv-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MODALS ─── -->
+
+<!-- New Client -->
+<div class="modal-overlay" id="modal-new-client">
+  <div class="modal">
+    <div class="modal-title">New Client</div>
+    <div class="form-group">
+      <label class="form-label">Name</label>
+      <input class="form-input" id="nc-name" placeholder="e.g. Jordan M." />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Goal</label>
+        <input class="form-input" id="nc-goal" placeholder="e.g. Strength" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Days / Week</label>
+        <input class="form-input" id="nc-days" type="number" min="1" max="7" placeholder="3" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input class="form-input" id="nc-notes" placeholder="Equipment, injuries, preferences…" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-client')">Cancel</button>
+      <button class="btn btn-primary" onclick="createClient()">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- New / Rename Cycle -->
+<div class="modal-overlay" id="modal-new-cycle">
+  <div class="modal">
+    <div class="modal-title" id="cycle-modal-title">New Cycle</div>
+    <div class="form-group">
+      <label class="form-label">Cycle Name</label>
+      <input class="form-input" id="cycle-name-input" placeholder="e.g. Base, Build, Peak, Deload…" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-cycle')">Cancel</button>
+      <button class="btn btn-primary" id="cycle-modal-save-btn" onclick="saveCycleModal()">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Log Entry -->
+<div class="modal-overlay" id="modal-add-log">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-title">Log Session</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" id="log-date" type="date" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Week</label>
+        <select class="form-input" id="log-week-sel"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Session</label>
+      <select class="form-input" id="log-session-sel" onchange="populateLogLifts()"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-input" id="log-status">
+        <option value="completed">Completed</option>
+        <option value="partial">Partial</option>
+      </select>
+    </div>
+    <div id="log-lifts-area"></div>
+    <div class="form-group" style="margin-top:12px;">
+      <label class="form-label">Session Notes</label>
+      <textarea class="form-input" id="log-session-notes" rows="2" placeholder="How did it go? Energy, sleep, soreness…" style="resize:none;"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-log')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveLogEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share -->
+<div class="modal-overlay" id="modal-share">
+  <div class="modal">
+    <div class="modal-title">Share Program</div>
+    <div class="share-notice" style="margin-bottom:12px;">Client gets a clean read-only view of the current cycle. No data is sent anywhere — encoded directly in the link.</div>
+    <div class="share-link-box" id="share-link-box"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-share')">Close</button>
+      <button class="btn btn-primary" onclick="copyShareLink()">Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── CONSTANTS ────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'programs_v3';
+const BLOCK_OPTIONS = ['Warm-up','A-Series','B-Series','C-Series','Accessory','Core','Cool-down','Cardio','Mobility'];
+const SESSION_TYPES = ['Strength','Conditioning','Mobility','Cardio','Full Body'];
+const FEEL_OPTIONS = ['💪 Strong','😐 Okay','😓 Tough','🤕 Off day'];
+const CYCLE_NAMES = ['Base','Build','Peak','Deload','Accumulation','Intensification','Realization','Transition'];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let state = { clients: [] };
+let currentClientId = null;
+let currentCycleId = null;
+let currentWeek = 1;
+let currentProgTab = 'program';
+
+// ─── UTILS ────────────────────────────────────────────────────────────────────
+const uid = () => Math.random().toString(36).slice(2,9);
+const esc = s => s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : '';
+function toast(msg, dur=2200) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), dur);
+}
+function autoResize(el) { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function showView(id) {
+  document.querySelectorAll('#trainer-app .view').forEach(v=>v.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+function today() { return new Date().toISOString().split('T')[0]; }
+
+// ─── PERSISTENCE ──────────────────────────────────────────────────────────────
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+function load() {
+  // Try v3 first
+  try { const r=localStorage.getItem(STORAGE_KEY); if(r){ state=JSON.parse(r); return; } } catch(e){}
+  // Migrate from v2
+  try {
+    const old=localStorage.getItem('programs_v2');
+    if(old){
+      const v2=JSON.parse(old);
+      state.clients=(v2.clients||[]).map(c=>{
+        // Convert weeks object to first cycle
+        const cycle=makeCycle('Cycle 1');
+        // weeks in v2 are numbered 1-4
+        for(let w=1;w<=4;w++){
+          if(c.weeks&&c.weeks[w]) cycle.weeks[w]=c.weeks[w];
+        }
+        return {
+          id:c.id, name:c.name, goal:c.goal||'', days:c.days||3,
+          notes:c.notes||'', cycles:[cycle], log:c.log||[], createdAt:c.createdAt||Date.now()
+        };
+      });
+      save();
+    }
+  } catch(e){}
+}
+
+function exportClient(id) {
+  const c = state.clients.find(cl=>cl.id===id); if(!c) return;
+  const blob = new Blob([JSON.stringify({clients:[c]}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'program-' + (c.name||'client').replace(/\s+/g,'-').toLowerCase() + '-' + today() + '.json';
+  a.click();
+  toast('Exported ' + (c.name||'client') + ' to Downloads', 3000);
+}
+function deleteClientById(id) {
+  const c = state.clients.find(cl=>cl.id===id);
+  if(!confirm('Delete '+(c&&c.name?c.name:'this client')+'? This cannot be undone.')) return;
+  state.clients = state.clients.filter(cl=>cl.id!==id);
+  save(); renderDash(); toast('Client deleted');
+}
+
+// ─── FACTORIES ────────────────────────────────────────────────────────────────
+const makeEx = () => ({id:uid(),name:'',sets:'3',reps:'10',tempo:'',rest:'60s',weight:'',note:''});
+const makeBlock = (name='A-Series') => ({id:uid(),name,exercises:[makeEx()]});
+const makeSession = n => ({id:uid(),name:'Session '+n,type:'Strength',blocks:[makeBlock('Warm-up'),makeBlock('A-Series')]});
+const makeWeekData = () => ({note:'',sessions:[]});
+function makeCycle(name) {
+  const weeks={};
+  for(let w=1;w<=4;w++) weeks[w]=makeWeekData();
+  return {id:uid(), name:name||'Cycle 1', intent:'', weeks, weekCount:4};
+}
+function makeClient(name,goal,days,notes) {
+  const firstCycle = makeCycle('Base');
+  return {id:uid(),name,goal:goal||'',days:parseInt(days)||3,notes:notes||'',cycles:[firstCycle],log:[],createdAt:Date.now()};
+}
+
+// ─── DASHBOARD ────────────────────────────────────────────────────────────────
+function renderDash() {
+  const grid=document.getElementById('client-grid');
+  const sub=document.getElementById('dash-subtitle');
+  const clients=state.clients;
+  sub.textContent=clients.length+' client'+(clients.length!==1?'s':'');
+  if(!clients.length){
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-icon">🏋️</div>
+      <h3>No clients yet</h3>
+      <p>Create your first client to start building programs.</p>
+      <button class="btn btn-primary" onclick="openNewClientModal()">+ New Client</button>
+    </div>`;
+    return;
+  }
+  grid.innerHTML='';
+  clients.forEach(c=>{
+    const cycles=c.cycles||[];
+    const filledCycles=cycles.filter(cy=>Object.values(cy.weeks||{}).some(w=>w.sessions&&w.sessions.length)).length;
+    const logCount=(c.log||[]).length;
+    const pips=cycles.slice(0,12).map(cy=>{
+      const hasContent=Object.values(cy.weeks||{}).some(w=>w.sessions&&w.sessions.length);
+      return `<div class="cycle-pip ${hasContent?'filled':''}" title="${esc(cy.name)}"></div>`;
+    }).join('');
+    const card=document.createElement('div');
+    card.className='client-card';
+    card.innerHTML=`
+      <button class="client-card-delete" onclick="event.stopPropagation();deleteClientById('${c.id}')">Delete</button>
+      <div class="client-card-name">${esc(c.name)||'Unnamed'}</div>
+      <div class="client-card-meta">${[c.goal,c.days?c.days+'x/week':''].filter(Boolean).join(' · ')||'No details yet'}${logCount?` · ${logCount} log${logCount!==1?'s':''}`:''}
+      </div>
+      <div class="client-card-footer">
+        <div class="cycle-pip-row">${pips}</div>
+        <div class="client-card-tag">${cycles.length} cycle${cycles.length!==1?'s':''}</div>
+      </div>`;
+    card.onclick=()=>openClient(c.id);
+    grid.appendChild(card);
+  });
+}
+
+// ─── NEW CLIENT ───────────────────────────────────────────────────────────────
+function openNewClientModal(){
+  ['nc-name','nc-goal','nc-days','nc-notes'].forEach(id=>document.getElementById(id).value='');
+  openModal('modal-new-client');
+  setTimeout(()=>document.getElementById('nc-name').focus(),120);
+}
+function createClient(){
+  const name=document.getElementById('nc-name').value.trim();
+  if(!name){document.getElementById('nc-name').focus();return;}
+  const c=makeClient(name,document.getElementById('nc-goal').value.trim(),document.getElementById('nc-days').value,document.getElementById('nc-notes').value.trim());
+  state.clients.unshift(c); save(); closeModal('modal-new-client'); openClient(c.id);
+}
+document.getElementById('modal-new-client').addEventListener('keydown',e=>{
+  if(e.key==='Enter') createClient();
+  if(e.key==='Escape') closeModal('modal-new-client');
+});
+
+// ─── OPEN CLIENT ──────────────────────────────────────────────────────────────
+function openClient(id){
+  currentClientId=id; currentProgTab='program';
+  const c=state.clients.find(cl=>cl.id===id);
+  if(!c) return;
+  if(!c.cycles||!c.cycles.length){ c.cycles=[makeCycle('Base')]; save(); }
+  currentCycleId=c.cycles[0].id;
+  currentWeek=1;
+  showView('view-prog');
+  document.getElementById('tab-program').style.display='';
+  document.getElementById('tab-progress').style.display='none';
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab==='program'));
+  renderProg();
+}
+function goToDash(){ showView('view-dash'); renderDash(); }
+const getClient=()=>state.clients.find(c=>c.id===currentClientId);
+const getCycle=()=>{ const c=getClient(); return c&&(c.cycles||[]).find(cy=>cy.id===currentCycleId); };
+const getWeek=()=>{ const cy=getCycle(); return cy&&cy.weeks[currentWeek]; };
+
+// ─── CYCLE MANAGEMENT ─────────────────────────────────────────────────────────
+function renderCycleBar(){
+  const c=getClient(); if(!c) return;
+  const bar=document.getElementById('cycle-bar'); bar.innerHTML='';
+  const label=document.createElement('span'); label.className='cycle-label'; label.textContent='Cycle:'; bar.appendChild(label);
+  (c.cycles||[]).forEach(cy=>{
+    const btn=document.createElement('button');
+    btn.className='cycle-btn'+(cy.id===currentCycleId?' active':'');
+    btn.textContent=cy.name;
+    btn.ondblclick=()=>openRenameCycle(cy.id);
+    btn.onclick=()=>{ if(cy.id!==currentCycleId){ currentCycleId=cy.id; currentWeek=1; renderProg(); } };
+    bar.appendChild(btn);
+  });
+  if((c.cycles||[]).length<12){
+    const addBtn=document.createElement('button');
+    addBtn.className='cycle-add-btn'; addBtn.textContent='+'; addBtn.title='Add cycle';
+    addBtn.onclick=()=>openNewCycleModal();
+    bar.appendChild(addBtn);
+  }
+}
+
+let _cycleModalMode='new'; // 'new' | 'rename'
+let _cycleRenameId=null;
+function openNewCycleModal(){
+  _cycleModalMode='new'; _cycleRenameId=null;
+  document.getElementById('cycle-modal-title').textContent='New Cycle';
+  document.getElementById('cycle-modal-save-btn').textContent='Create';
+  const c=getClient();
+  const nextName=CYCLE_NAMES[(c.cycles||[]).length % CYCLE_NAMES.length]||'Cycle '+((c.cycles||[]).length+1);
+  document.getElementById('cycle-name-input').value=nextName;
+  openModal('modal-new-cycle');
+  setTimeout(()=>{ const inp=document.getElementById('cycle-name-input'); inp.focus(); inp.select(); },120);
+}
+function openRenameCycle(id){
+  _cycleModalMode='rename'; _cycleRenameId=id;
+  document.getElementById('cycle-modal-title').textContent='Rename Cycle';
+  document.getElementById('cycle-modal-save-btn').textContent='Save';
+  const c=getClient();
+  const cy=(c.cycles||[]).find(cy=>cy.id===id);
+  document.getElementById('cycle-name-input').value=cy?cy.name:'';
+  openModal('modal-new-cycle');
+  setTimeout(()=>{ const inp=document.getElementById('cycle-name-input'); inp.focus(); inp.select(); },120);
+}
+function saveCycleModal(){
+  const name=document.getElementById('cycle-name-input').value.trim();
+  if(!name) return;
+  const c=getClient();
+  if(_cycleModalMode==='new'){
+    const cy=makeCycle(name);
+    c.cycles.push(cy); currentCycleId=cy.id; currentWeek=1;
+    save(); closeModal('modal-new-cycle'); renderProg();
+    toast('Cycle "'+name+'" created');
+  } else {
+    const cy=(c.cycles||[]).find(cy=>cy.id===_cycleRenameId);
+    if(cy){ cy.name=name; save(); renderProg(); toast('Renamed'); }
+    closeModal('modal-new-cycle');
+  }
+}
+document.getElementById('modal-new-cycle').addEventListener('keydown',e=>{
+  if(e.key==='Enter') saveCycleModal();
+  if(e.key==='Escape') closeModal('modal-new-cycle');
+});
+function deleteCycle(){
+  const c=getClient();
+  if(!c||!c.cycles||c.cycles.length<=1){ toast("Can't delete the only cycle"); return; }
+  const cy=getCycle();
+  if(!confirm('Delete cycle "'+cy.name+'"? All sessions in this cycle will be lost.')) return;
+  const idx=c.cycles.findIndex(cy=>cy.id===currentCycleId);
+  c.cycles.splice(idx,1);
+  currentCycleId=c.cycles[Math.max(0,idx-1)].id;
+  currentWeek=1;
+  save(); renderProg(); toast('Cycle deleted');
+}
+function updateCycleIntent(v){ const cy=getCycle(); if(cy){ cy.intent=v; save(); } }
+
+// ─── PROGRAM RENDER ───────────────────────────────────────────────────────────
+function renderProg(){
+  const c=getClient(); if(!c) return;
+  document.getElementById('prog-name-input').value=c.name;
+  renderCycleBar();
+  const cy=getCycle(); if(!cy) return;
+  // Ensure weeks exist up to weekCount
+  if(!cy.weekCount) cy.weekCount=4;
+  for(let w=1;w<=cy.weekCount;w++){ if(!cy.weeks[w]) cy.weeks[w]=makeWeekData(); }
+  // Clamp currentWeek
+  if(currentWeek>cy.weekCount) currentWeek=cy.weekCount;
+  // Cycle intent
+  const intentEl=document.getElementById('cycle-intent-input');
+  intentEl.value=cy.intent||''; autoResize(intentEl);
+  renderWeekTabs(); renderWeekContent();
+}
+
+function renderWeekTabs(){
+  const cy=getCycle(); if(!cy) return;
+  const el=document.getElementById('week-tabs'); el.innerHTML='';
+  for(let w=1;w<=cy.weekCount;w++){
+    const t=document.createElement('button');
+    t.className='week-tab'+(currentWeek===w?' active':'');
+    t.textContent='Wk '+w;
+    t.onclick=()=>{currentWeek=w;renderWeekContent();renderWeekTabs();};
+    el.appendChild(t);
+  }
+  // Add week button (max 12 weeks per cycle)
+  if(cy.weekCount<12){
+    const add=document.createElement('button');
+    add.className='week-tab-add'; add.textContent='+'; add.title='Add week';
+    add.onclick=()=>addWeek();
+    el.appendChild(add);
+  }
+}
+
+function addWeek(){
+  const cy=getCycle(); if(!cy) return;
+  cy.weekCount=(cy.weekCount||4)+1;
+  cy.weeks[cy.weekCount]=makeWeekData();
+  currentWeek=cy.weekCount;
+  save(); renderWeekTabs(); renderWeekContent();
+  toast('Week '+cy.weekCount+' added');
+}
+
+function renderWeekContent(){
+  const week=getWeek(); if(!week) return;
+  const noteEl=document.getElementById('week-note-input');
+  noteEl.value=week.note||''; autoResize(noteEl);
+  const sessions=week.sessions;
+  document.getElementById('sessions-count').textContent=sessions.length+' session'+(sessions.length!==1?'s':'');
+  const container=document.getElementById('sessions-container'); container.innerHTML='';
+  if(!sessions.length){
+    container.innerHTML=`<div class="empty-state"><div class="empty-icon">📋</div><h3>No sessions this week</h3><p>Add a session to get started.</p></div>`;
+    return;
+  }
+  sessions.forEach((s,si)=>container.appendChild(buildSessionEl(s,si)));
+}
+
+function buildSessionEl(s,si){
+  const card=document.createElement('div'); card.className='session-card';
+  const typeOpts=SESSION_TYPES.map(t=>`<option${s.type===t?' selected':''}>${esc(t)}</option>`).join('');
+  card.innerHTML=`
+    <div class="session-head" onclick="toggleSessionCollapse(this.closest('.session-card'))">
+      <span class="session-collapse-icon">▾</span>
+      <input class="session-name-input" value="${esc(s.name)}" placeholder="Session name" onclick="event.stopPropagation()" oninput="updateSession(${si},'name',this.value)" />
+      <select class="session-type-select" onclick="event.stopPropagation()" onchange="updateSession(${si},'type',this.value)">${typeOpts}</select>
+      <button class="btn-icon danger" onclick="event.stopPropagation();removeSession(${si})" title="Remove">✕</button>
+    </div>
+    <div class="session-body" id="blocks-${si}"></div>
+    <div class="session-foot">
+      <button class="btn btn-ghost btn-sm" onclick="addBlock(${si})">+ Block</button>
+      <button class="btn btn-ghost btn-sm" onclick="duplicateSession(${si})">Duplicate</button>
+    </div>`;
+  const body=card.querySelector(`#blocks-${si}`);
+  s.blocks.forEach((b,bi)=>body.appendChild(buildBlockEl(b,si,bi)));
+  return card;
+}
+
+function buildBlockEl(b,si,bi){
+  const div=document.createElement('div'); div.className='block';
+  const isCustom=!BLOCK_OPTIONS.includes(b.name);
+  const opts=BLOCK_OPTIONS.map(o=>`<option${b.name===o?' selected':''}>${o}</option>`).join('');
+  div.innerHTML=`
+    <div class="block-head">
+      <span class="block-label">Block</span>
+      <select class="block-select" style="${isCustom?'display:none':''}" onchange="updateBlock(${si},${bi},'name',this.value)">${opts}</select>
+      <input class="block-name-input" style="${isCustom?'display:block':''}" value="${isCustom?esc(b.name):''}" placeholder="Block name…" oninput="updateBlock(${si},${bi},'name',this.value)" />
+      <button class="block-custom-toggle" onclick="toggleBlockCustom(this,${si},${bi})">${isCustom?'↩ preset':'✎ custom'}</button>
+      <button class="btn-icon danger" onclick="removeBlock(${si},${bi})" style="font-size:12px;">✕</button>
+    </div>
+    <div class="block-table-wrap">
+      <table class="block-table">
+        <thead><tr>
+          <th style="min-width:160px;">Exercise</th>
+          <th style="width:50px;">Sets</th>
+          <th style="width:50px;">Reps</th>
+          <th style="width:60px;">Tempo</th>
+          <th style="width:55px;">Rest</th>
+          <th style="width:72px;">Weight</th>
+          <th style="min-width:100px;">Notes / Cues</th>
+          <th style="width:28px;"></th>
+        </tr></thead>
+        <tbody id="ex-${si}-${bi}"></tbody>
+      </table>
+    </div>
+    <div class="block-foot">
+      <button class="add-ex-btn" onclick="addExercise(${si},${bi})">+ Exercise</button>
+    </div>`;
+  const tbody=div.querySelector(`#ex-${si}-${bi}`);
+  b.exercises.forEach((ex,ei)=>tbody.appendChild(buildExRow(ex,si,bi,ei)));
+  return div;
+}
+
+function buildExRow(ex,si,bi,ei){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td><input class="cell-input" value="${esc(ex.name)}" placeholder="e.g. Back squat" oninput="updateEx(${si},${bi},${ei},'name',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.sets)}" placeholder="3" oninput="updateEx(${si},${bi},${ei},'sets',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.reps)}" placeholder="10" oninput="updateEx(${si},${bi},${ei},'reps',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.tempo||'')}" placeholder="3-1-1" oninput="updateEx(${si},${bi},${ei},'tempo',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.rest)}" placeholder="60s" oninput="updateEx(${si},${bi},${ei},'rest',this.value)" /></td>
+    <td><input class="cell-input" value="${esc(ex.weight||'')}" placeholder="lbs/kg" oninput="updateEx(${si},${bi},${ei},'weight',this.value)" style="font-weight:600;color:var(--accent);" /></td>
+    <td><input class="cell-input" value="${esc(ex.note)}" placeholder="Cues…" oninput="updateEx(${si},${bi},${ei},'note',this.value)" /></td>
+    <td><button class="btn-icon danger" onclick="removeEx(${si},${bi},${ei})" style="font-size:11px;">✕</button></td>`;
+  return tr;
+}
+
+// ─── MUTATIONS ────────────────────────────────────────────────────────────────
+function updateClientName(v){getClient().name=v;save();}
+function updateWeekNote(v){getWeek().note=v;save();}
+function updateSession(si,k,v){getWeek().sessions[si][k]=v;save();}
+function updateBlock(si,bi,k,v){getWeek().sessions[si].blocks[bi][k]=v;save();}
+function updateEx(si,bi,ei,k,v){getWeek().sessions[si].blocks[bi].exercises[ei][k]=v;save();}
+function addSession(){const s=getWeek().sessions;s.push(makeSession(s.length+1));save();renderWeekContent();}
+function removeSession(si){if(!confirm('Remove this session?'))return;getWeek().sessions.splice(si,1);save();renderWeekContent();}
+function duplicateSession(si){
+  const copy=JSON.parse(JSON.stringify(getWeek().sessions[si]));
+  copy.id=uid();copy.name+=' (copy)';
+  copy.blocks.forEach(b=>{b.id=uid();b.exercises.forEach(e=>e.id=uid());});
+  getWeek().sessions.splice(si+1,0,copy);save();renderWeekContent();
+}
+function addBlock(si){getWeek().sessions[si].blocks.push(makeBlock('Accessory'));save();renderWeekContent();}
+function removeBlock(si,bi){getWeek().sessions[si].blocks.splice(bi,1);save();renderWeekContent();}
+function addExercise(si,bi){getWeek().sessions[si].blocks[bi].exercises.push(makeEx());save();renderWeekContent();}
+function removeEx(si,bi,ei){getWeek().sessions[si].blocks[bi].exercises.splice(ei,1);save();renderWeekContent();}
+function copyWeekForward(){
+  const cy=getCycle();
+  if(currentWeek>=cy.weekCount){
+    // Offer to add a new week
+    if(confirm('You\'re on the last week. Add a new week and copy to it?')){
+      addWeek();
+      // addWeek already switched to new week, now copy from previous
+      const prevWeek=cy.weeks[currentWeek-1];
+      const src=JSON.parse(JSON.stringify(prevWeek));
+      src.sessions.forEach(s=>{s.id=uid();s.blocks.forEach(b=>{b.id=uid();b.exercises.forEach(e=>e.id=uid());});});
+      cy.weeks[currentWeek]=src; cy.weeks[currentWeek].note='';
+      save(); renderWeekContent(); toast('Copied to Week '+currentWeek);
+    }
+    return;
+  }
+  const src=JSON.parse(JSON.stringify(getWeek()));
+  src.sessions.forEach(s=>{s.id=uid();s.blocks.forEach(b=>{b.id=uid();b.exercises.forEach(e=>e.id=uid());});});
+  cy.weeks[currentWeek+1]=src; cy.weeks[currentWeek+1].note='';
+  save();currentWeek++;renderWeekTabs();renderWeekContent();toast('Copied to Week '+currentWeek);
+}
+function deleteClient(){
+  const c=getClient();if(!confirm('Delete '+(c.name||'this client')+'? Cannot be undone.'))return;
+  state.clients=state.clients.filter(cl=>cl.id!==currentClientId);save();goToDash();
+}
+
+// ─── SESSION & BLOCK HELPERS ───────────────────────────────────────────────────
+function toggleSessionCollapse(card){ card.classList.toggle('collapsed'); }
+function toggleBlockCustom(btn,si,bi){
+  const head=btn.closest('.block-head');
+  const sel=head.querySelector('.block-select');
+  const inp=head.querySelector('.block-name-input');
+  const isCustom=inp.style.display==='block';
+  if(isCustom){
+    sel.style.display=''; inp.style.display='none'; btn.textContent='✎ custom';
+    updateBlock(si,bi,'name',sel.value);
+  } else {
+    sel.style.display='none'; inp.style.display='block'; btn.textContent='↩ preset';
+    inp.value=getWeek().sessions[si].blocks[bi].name; inp.focus();
+  }
+}
+
+// ─── SUB TAB SWITCH ───────────────────────────────────────────────────────────
+function switchProgTab(tab){
+  currentProgTab=tab;
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  document.getElementById('tab-program').style.display=tab==='program'?'':'none';
+  document.getElementById('tab-progress').style.display=tab==='progress'?'':'none';
+  if(tab==='progress') renderProgressLog();
+}
+
+// ─── PROGRESS LOG ─────────────────────────────────────────────────────────────
+function openAddLogModal(){
+  const c=getClient();
+  const sel=document.getElementById('log-session-sel');
+  sel.innerHTML='';
+  let hasAny=false;
+  // Loop through all cycles and their weeks
+  (c.cycles||[]).forEach(cy=>{
+    for(let w=1;w<=(cy.weekCount||4);w++){
+      (cy.weeks[w]&&cy.weeks[w].sessions||[]).forEach(s=>{
+        const o=document.createElement('option');
+        o.value=JSON.stringify({cycleId:cy.id,cycleName:cy.name,week:w,sessionId:s.id});
+        o.textContent=cy.name+' · Wk'+w+' — '+s.name;
+        sel.appendChild(o); hasAny=true;
+      });
+    }
+  });
+  if(!hasAny){toast('Add sessions to your program first');return;}
+  // Pre-select current cycle/week if possible
+  for(let i=0;i<sel.options.length;i++){
+    try{
+      const v=JSON.parse(sel.options[i].value);
+      if(v.cycleId===currentCycleId&&v.week===currentWeek){sel.selectedIndex=i;break;}
+    }catch{}
+  }
+  // Populate week selector
+  populateLogWeekSel();
+  document.getElementById('log-date').value=today();
+  document.getElementById('log-status').value='completed';
+  document.getElementById('log-session-notes').value='';
+  populateLogLifts();
+  openModal('modal-add-log');
+}
+
+function populateLogWeekSel(){
+  const sel=document.getElementById('log-session-sel');
+  const weekSel=document.getElementById('log-week-sel');
+  weekSel.innerHTML='';
+  if(!sel.value) return;
+  try{
+    const ref=JSON.parse(sel.value);
+    const cy=(getClient().cycles||[]).find(cy=>cy.id===ref.cycleId);
+    if(!cy) return;
+    for(let w=1;w<=(cy.weekCount||4);w++){
+      const o=document.createElement('option');
+      o.value=w; o.textContent='Week '+w;
+      if(w===ref.week) o.selected=true;
+      weekSel.appendChild(o);
+    }
+  }catch{}
+}
+
+function populateLogLifts(){
+  const c=getClient();
+  const sel=document.getElementById('log-session-sel');
+  if(!sel.value) return;
+  let ref; try{ref=JSON.parse(sel.value);}catch{return;}
+  populateLogWeekSel();
+  const cy=(c.cycles||[]).find(cy=>cy.id===ref.cycleId);
+  const week=cy&&cy.weeks[ref.week];
+  const session=week&&week.sessions.find(s=>s.id===ref.sessionId);
+  const area=document.getElementById('log-lifts-area');
+  if(!session){area.innerHTML='';return;}
+  const exercises=[];
+  session.blocks.forEach(b=>b.exercises.forEach(ex=>{if(ex.name)exercises.push(ex);}));
+  if(!exercises.length){area.innerHTML='';return;}
+  area.innerHTML=`<div style="margin-top:12px;"><div class="form-label" style="margin-bottom:10px;">Lift Log</div>
+    ${exercises.map((ex,i)=>`
+    <div class="log-lift-row" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--warm-border);">
+      <div class="log-lift-name">${esc(ex.name)}<br><span style="font-size:11px;color:var(--text-tertiary);">Prescribed: ${esc(ex.sets)}×${esc(ex.reps)}</span></div>
+      <div class="log-lift-inputs">
+        <div class="log-lift-field"><label>Sets done</label><input class="log-lift-input" id="ll-sets-${i}" type="number" placeholder="${esc(ex.sets)}" /></div>
+        <div class="log-lift-field"><label>Reps done</label><input class="log-lift-input" id="ll-reps-${i}" type="text" placeholder="${esc(ex.reps)}" /></div>
+        <div class="log-lift-field"><label>Weight</label><input class="log-lift-input" id="ll-weight-${i}" type="text" placeholder="lbs/kg" /></div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+  area.innerHTML+=`
+    <div class="log-feel-row">
+      <span class="log-feel-label">How'd it feel?</span>
+      <div class="feel-btns" id="feel-btns">
+        ${FEEL_OPTIONS.map((f,i)=>`<button class="feel-btn" onclick="selectFeel(${i})" id="feel-${i}">${f}</button>`).join('')}
+      </div>
+    </div>`;
+  window._logExercises=exercises;
+  window._selectedFeel=null;
+}
+
+function selectFeel(i){
+  window._selectedFeel=FEEL_OPTIONS[i];
+  document.querySelectorAll('.feel-btn').forEach((b,j)=>b.classList.toggle('selected',j===i));
+}
+
+function saveLogEntry(){
+  const c=getClient();
+  const sel=document.getElementById('log-session-sel');
+  let ref; try{ref=JSON.parse(sel.value);}catch{return;}
+  const cy=(c.cycles||[]).find(cy=>cy.id===ref.cycleId);
+  const weekNum=parseInt(document.getElementById('log-week-sel').value)||ref.week;
+  const week=cy&&cy.weeks[weekNum];
+  const session=week&&week.sessions.find(s=>s.id===ref.sessionId);
+  const exercises=window._logExercises||[];
+  const lifts=exercises.map((ex,i)=>({
+    name:ex.name,
+    prescribed:{sets:ex.sets,reps:ex.reps},
+    done:{sets:document.getElementById('ll-sets-'+i)?.value||'',reps:document.getElementById('ll-reps-'+i)?.value||'',weight:document.getElementById('ll-weight-'+i)?.value||''}
+  }));
+  const entry={
+    id:uid(),
+    date:document.getElementById('log-date').value||today(),
+    cycleId:ref.cycleId,
+    cycleName:ref.cycleName||cy&&cy.name||'',
+    week:weekNum,
+    sessionId:ref.sessionId,
+    sessionName:session?session.name:'',
+    status:document.getElementById('log-status').value,
+    feel:window._selectedFeel||'',
+    notes:document.getElementById('log-session-notes').value.trim(),
+    lifts
+  };
+  if(!c.log) c.log=[];
+  c.log.unshift(entry);
+  save(); closeModal('modal-add-log'); renderProgressLog();
+  toast('Session logged ✓');
+}
+
+function renderProgressLog(){
+  const c=getClient();
+  const container=document.getElementById('log-entries-container');
+  // Update cycle filter options
+  const cycleFilter=document.getElementById('log-cycle-filter');
+  const prevCycleVal=cycleFilter.value;
+  cycleFilter.innerHTML='<option value="all">All cycles</option>';
+  (c.cycles||[]).forEach(cy=>{
+    const o=document.createElement('option');
+    o.value=cy.id; o.textContent=cy.name;
+    cycleFilter.appendChild(o);
+  });
+  if(prevCycleVal) cycleFilter.value=prevCycleVal;
+
+  const cycleVal=cycleFilter.value;
+  const weekVal=document.getElementById('log-week-filter').value;
+  let entries=(c.log||[]).slice();
+  if(cycleVal!=='all') entries=entries.filter(e=>e.cycleId===cycleVal);
+  if(weekVal!=='all') entries=entries.filter(e=>String(e.week)===weekVal);
+  entries.sort((a,b)=>b.date.localeCompare(a.date));
+  if(!entries.length){
+    container.innerHTML=`<div class="empty-state">
+      <div class="empty-icon">📊</div>
+      <h3>No sessions logged yet</h3>
+      <p>Log a session after each workout to track progress over time.</p>
+      <button class="btn btn-primary" onclick="openAddLogModal()">+ Log session</button>
+    </div>`;
+    return;
+  }
+  // PR detection across all log entries for this client
+  const prMap={};
+  [...(c.log||[])].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+    (e.lifts||[]).forEach(l=>{
+      const w=parseFloat(l.done.weight);
+      if(!isNaN(w)){if(!prMap[l.name]||w>prMap[l.name])prMap[l.name]=w;}
+    });
+  });
+  container.innerHTML='';
+  entries.forEach(entry=>{
+    const card=document.createElement('div'); card.className='log-entry';
+    const dateStr=entry.date?new Date(entry.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+    const tagClass=entry.status==='completed'?'tag-completed':'tag-partial';
+    const tagLabel=entry.status==='completed'?'Completed':'Partial';
+    card.innerHTML=`
+      <div class="log-entry-head">
+        <div class="log-entry-date">${esc(dateStr)}</div>
+        <span class="log-cycle-badge">${esc(entry.cycleName||'')}${entry.week?' · Wk'+entry.week:''}</span>
+        <div class="log-entry-session">${esc(entry.sessionName)}</div>
+        <span class="log-entry-tag ${tagClass}">${tagLabel}</span>
+        ${entry.feel?`<span style="font-size:13px;">${esc(entry.feel)}</span>`:''}
+        <button class="btn-icon danger" onclick="deleteLogEntry('${entry.id}')" style="margin-left:auto;font-size:12px;">✕</button>
+      </div>
+      <div class="log-entry-body">
+        ${(entry.lifts||[]).filter(l=>l.name).map(l=>{
+          const w=parseFloat(l.done.weight);
+          const isPR=!isNaN(w)&&prMap[l.name]===w&&w>0;
+          return `<div class="log-lift-row" style="padding:6px 0;border-bottom:1px solid var(--warm-border);">
+            <div class="log-lift-name">${esc(l.name)}${isPR?'<span class="pr-badge">PR</span>':''}</div>
+            <div style="font-size:12px;color:var(--text-secondary);display:flex;gap:14px;flex-wrap:wrap;">
+              ${l.done.sets?`<span><b>${esc(l.done.sets)}</b> sets</span>`:''}
+              ${l.done.reps?`<span><b>${esc(l.done.reps)}</b> reps</span>`:''}
+              ${l.done.weight?`<span><b>${esc(l.done.weight)}</b></span>`:''}
+              <span style="color:var(--text-tertiary);">Prescribed: ${esc(l.prescribed.sets)}×${esc(l.prescribed.reps)}</span>
+            </div>
+          </div>`;
+        }).join('')}
+        ${entry.notes?`<div style="margin-top:10px;font-size:13px;color:var(--text-secondary);font-style:italic;">${esc(entry.notes)}</div>`:''}
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function deleteLogEntry(id){
+  if(!confirm('Delete this log entry?'))return;
+  const c=getClient();
+  c.log=(c.log||[]).filter(e=>e.id!==id);
+  save();renderProgressLog();toast('Entry deleted');
+}
+
+// ─── SHARE ────────────────────────────────────────────────────────────────────
+function openShareModal(){
+  const c=getClient(); const cy=getCycle();
+  const payload={name:c.name,goal:c.goal,days:c.days,cycleName:cy.name,weeks:cy.weeks,weekCount:cy.weekCount||4};
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url=location.href.split('?')[0]+'?view='+encoded;
+  document.getElementById('share-link-box').textContent=url;
+  openModal('modal-share');
+}
+function copyShareLink(){
+  const link=document.getElementById('share-link-box').textContent;
+  navigator.clipboard.writeText(link).then(()=>{toast('Link copied!');closeModal('modal-share');});
+}
+
+// ─── CLIENT VIEW ──────────────────────────────────────────────────────────────
+function renderClientView(data){
+  document.getElementById('trainer-app').style.display='none';
+  document.getElementById('client-view').style.display='block';
+  document.getElementById('cv-name').textContent=data.name||'Your Program';
+  const metaParts=[data.goal,data.days?data.days+'x per week':'',data.cycleName?'Cycle: '+data.cycleName:''].filter(Boolean);
+  document.getElementById('cv-meta').textContent=metaParts.join(' · ');
+  const weekCount=data.weekCount||4;
+  let cvWeek=1;
+  function renderCV(){
+    const tabs=document.getElementById('cv-week-tabs'); tabs.innerHTML='';
+    for(let w=1;w<=weekCount;w++){
+      const t=document.createElement('button');
+      t.className='cv-week-tab'+(cvWeek===w?' active':'');
+      t.textContent='Week '+w; t.onclick=()=>{cvWeek=w;renderCV();};
+      tabs.appendChild(t);
+    }
+    const week=data.weeks[cvWeek];
+    const content=document.getElementById('cv-content'); content.innerHTML='';
+    if(week&&week.note){
+      const n=document.createElement('div'); n.className='cv-week-note'; n.textContent=week.note; content.appendChild(n);
+    }
+    const sessions=(week&&week.sessions)||[];
+    if(!sessions.length){
+      content.innerHTML=`<div class="cv-empty">No sessions programmed for this week yet.</div>`; return;
+    }
+    sessions.forEach(s=>{
+      const sc=document.createElement('div'); sc.className='cv-session';
+      sc.innerHTML=`<div class="cv-session-head"><div class="cv-session-name">${esc(s.name)}</div><div class="cv-session-tag">${esc(s.type)}</div></div>`;
+      (s.blocks||[]).forEach(b=>{
+        const bc=document.createElement('div'); bc.className='cv-block';
+        bc.innerHTML=`<div class="cv-block-name">${esc(b.name)}</div>`;
+        (b.exercises||[]).filter(ex=>ex.name).forEach(ex=>{
+          const exEl=document.createElement('div'); exEl.className='cv-ex';
+          exEl.innerHTML=`
+            <div class="cv-ex-top">
+              <div class="cv-ex-name">${esc(ex.name)}</div>
+              <div class="cv-ex-stats">
+                <div class="cv-stat"><span class="cv-stat-label">Sets</span>${esc(ex.sets)}</div>
+                <div class="cv-stat"><span class="cv-stat-label">Reps</span>${esc(ex.reps)}</div>
+                ${ex.tempo?`<div class="cv-stat"><span class="cv-stat-label">Tempo</span>${esc(ex.tempo)}</div>`:''}
+                <div class="cv-stat"><span class="cv-stat-label">Rest</span>${esc(ex.rest)}</div>
+              </div>
+            </div>
+            ${ex.note?`<div class="cv-ex-note">${esc(ex.note)}</div>`:''}`;
+          bc.appendChild(exEl);
+        });
+        sc.appendChild(bc);
+      });
+      content.appendChild(sc);
+    });
+  }
+  renderCV();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+(function init(){
+  const params=new URLSearchParams(location.search);
+  const viewParam=params.get('view');
+  if(viewParam){
+    try{renderClientView(JSON.parse(decodeURIComponent(escape(atob(viewParam)))));return;}
+    catch(e){console.warn('Invalid share link');}
+  }
+  load(); renderDash();
+})();
+</script>
+</body>
+</html>
